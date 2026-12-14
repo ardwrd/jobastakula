@@ -25,7 +25,7 @@ jobs:
           cp CNAME out/CNAME
           test -s out/hero.png
           test -s out/index.html
-          grep -q '/hero.png' out/index.html
+          python3 scripts/verify-hero.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
