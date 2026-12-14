@@ -1,0 +1,1 @@
+import {Homepage} from '../components/public'; export default function Page(){return <Homepage/>}

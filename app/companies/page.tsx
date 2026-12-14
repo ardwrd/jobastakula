@@ -1,0 +1,1 @@
+import {Directory} from '../../components/public'; export default function Page(){return <Directory mode="companies"/>}

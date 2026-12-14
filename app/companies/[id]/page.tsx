@@ -1,0 +1,3 @@
+import {companies} from '../../../lib/data';import {CompanyProfile} from '../../../components/public';import {notFound} from 'next/navigation';
+export function generateStaticParams(){return companies.map(c=>({id:c.id}))}
+export default async function Page({params}:{params:Promise<{id:string}>}){const {id}=await params;const c=companies.find(x=>x.id===id);if(!c)notFound();return <CompanyProfile company={c}/>}

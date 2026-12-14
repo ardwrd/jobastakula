@@ -1,3 +1,3 @@
-# JobHuntly demo
-
-Next.js App Router implementation of approved Job Portal R05. Demo data only.
+# JobHuntly R05 demo
+Approved desktop pages: homepage, jobs, job detail, companies and company profile. Mock data only. Run npm install, npm run lint, npm run typecheck, npm run build and serve the out directory (or npm run dev).
+Source: Drive master R05. No unapproved portal UI implemented. Login/registration are explicitly unavailable until approved. Saved jobs and simulated applications persist in browser localStorage under jobhuntly-demo-v1. Company/job data is shared. Hero asset must be imported from approved master; see scripts/extract-hero.py. Mobile layout is a functional adaptation, not approved mobile design.
