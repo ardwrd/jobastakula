@@ -1,0 +1,1 @@
+import {EmployerPortal} from '../../../components/employer';export default function Page(){return <EmployerPortal page="detail"/>}

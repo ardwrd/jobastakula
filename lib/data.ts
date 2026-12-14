@@ -44,7 +44,7 @@ export const companyOf=(id:string)=>companies.find(c=>c.id===id)!;
 export const salary=(j:Job)=>'Rp '+j.min+'–'+j.max+' million / month';
 export const initials=(name:string)=>name.split(' ').map(x=>x[0]).slice(0,2).join('');
 export const categories=['Design','Sales','Marketing','Finance','Technology','Engineering','Business','Human Resource'];
-export type Application={id:string;jobId:string;candidateId:string;status:'Submitted'|'Reviewing'|'Shortlisted'|'Interview'|'Offer'|'Hired'|'Rejected';createdAt:string;candidateName?:string;candidateTitle?:string;interview?:{date:string;time:string;format:string;interviewer:string;meetingUrl?:string};offer?:{salary:string;startDate:string;decision?:'accepted'|'declined'}};
+export type Application={id:string;jobId:string;candidateId:string;status:'Submitted'|'Reviewing'|'Shortlisted'|'Interview'|'Offer'|'Hired'|'Rejected';createdAt:string;candidateName?:string;candidateTitle?:string;notes?:{text:string;createdAt:string}[];history?:{status:Application['status'];at:string}[];interview?:{date:string;time:string;format:string;interviewer:string;meetingUrl?:string;completed?:boolean};offer?:{salary:string;startDate:string;decision?:'accepted'|'declined'}};
 export type ListingStatus='Published'|'Draft'|'Closed';
 export type Listing={job:Job;status:ListingStatus;posted:string;deadline:string;arrangement:string;openings:number};
 export type DemoState={saved:string[];applications:Application[];listings?:Listing[];atsSeeded?:boolean};
