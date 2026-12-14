@@ -21,7 +21,11 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: ''
-      - run: cp CNAME out/CNAME
+      - run: |
+          cp CNAME out/CNAME
+          test -s out/hero.png
+          test -s out/index.html
+          grep -q '/hero.png' out/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
