@@ -25,7 +25,7 @@ const raw:[string,string,string,string,number,number,string,string?][]=[
 ['HR Officer','karya-tekstil','Human Resource','Full-Time',4,6,'Entry level'],
 ['Sales Administrator','teras-retail','Sales','Full-Time',3,5,'Entry level'],
 ['Finance Staff','aksa-data','Finance','Full-Time',5,7,'Mid level'],
-['Content Creator','loka-creative','Marketing','Freelance',3,5,'Entry level'],
+['Content Creator','loka-creative','Marketing','Full-Time',3,5,'Entry level'],
 ['Software Engineer','nusa-digital','Technology','Full-Time',7,12,'Senior level'],
 ['Product Designer','rupa-studio','Design','Part-Time',4,6,'Mid level'],
 ['Quality Control','karya-tekstil','Engineering','Contract',4,6,'Mid level'],
@@ -46,4 +46,11 @@ export const initials=(name:string)=>name.split(' ').map(x=>x[0]).slice(0,2).joi
 export const categories=['Design','Sales','Marketing','Finance','Technology','Engineering','Business','Human Resource'];
 export type Application={id:string;jobId:string;candidateId:string;status:'Submitted'|'Reviewing'|'Interview'|'Offer'|'Hired'|'Rejected';createdAt:string};
 export type DemoState={saved:string[];applications:Application[]};
-export const initialState:DemoState={saved:[],applications:[]};
+export const initialState:DemoState={saved:['content-creator','it-support','hr-supervisor','data-analyst'],applications:[
+{id:'seed-1',jobId:'ui-ux-designer',candidateId:'demo-candidate',status:'Reviewing',createdAt:'2026-12-14T08:00:00+07:00'},
+{id:'seed-2',jobId:'graphic-designer',candidateId:'demo-candidate',status:'Interview',createdAt:'2026-12-12T08:00:00+07:00'},
+{id:'seed-3',jobId:'digital-marketing',candidateId:'demo-candidate',status:'Submitted',createdAt:'2026-12-10T08:00:00+07:00'},
+{id:'seed-4',jobId:'product-designer',candidateId:'demo-candidate',status:'Reviewing',createdAt:'2026-12-08T08:00:00+07:00'},
+{id:'seed-5',jobId:'marketing-officer',candidateId:'demo-candidate',status:'Reviewing',createdAt:'2026-12-06T08:00:00+07:00'},
+{id:'seed-6',jobId:'social-media-assistant',candidateId:'demo-candidate',status:'Submitted',createdAt:'2026-12-05T08:00:00+07:00'}
+]};

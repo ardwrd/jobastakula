@@ -1,0 +1,1 @@
+import {CandidatePortal} from '../../../components/candidate';export default function Page(){return <CandidatePortal page="profile"/>}
