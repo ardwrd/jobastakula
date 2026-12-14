@@ -16,10 +16,10 @@ const raw:[string,string,string,string,number,number,string,string?][]=[
 ['Digital Marketing','nusa-digital','Marketing','Full-Time',4,7,'Entry level','Manage digital campaigns and grow local audiences.'],
 ['IT Support','loka-creative','Technology','Full-Time',4,6,'Entry level'],
 ['HR Supervisor','karya-tekstil','Human Resource','Full-Time',6,9,'Senior level','Support recruitment and employee development.'],
-['Sales Executive','teras-retail','Sales','Full-Time',4,7,'Mid level','Develop new accounts and support retail sales.'],
-['Front Office Staff','aruna-hotel','Hospitality','Full-Time',3,5,'Entry level','Welcome guests and support daily hotel operations.'],
-['Marketing Officer','saka-logistik','Marketing','Full-Time',5,7,'Mid level','Plan marketing activities and build partnerships.'],
-['Data Analyst','aksa-data','Technology','Full-Time',7,10,'Mid level','Turn operational data into actionable business insights.'],
+['Sales Executive','teras-retail','Sales','Full-Time',3,5,'Mid level','Develop new accounts and support retail sales.'],
+['Front Office Staff','aruna-hotel','Hospitality','Full-Time',3,4,'Entry level','Welcome guests and support daily hotel operations.'],
+['Marketing Officer','saka-logistik','Marketing','Full-Time',4,7,'Mid level','Plan marketing activities and build partnerships.'],
+['Data Analyst','aksa-data','Technology','Full-Time',6,9,'Mid level','Turn operational data into actionable business insights.'],
 ['Social Media Assistant','nusa-digital','Marketing','Internship',2,3,'Entry level'],
 ['Warehouse Staff','saka-logistik','Logistics','Contract',3,5,'Entry level'],
 ['HR Officer','karya-tekstil','Human Resource','Full-Time',4,6,'Entry level'],
@@ -44,13 +44,13 @@ export const companyOf=(id:string)=>companies.find(c=>c.id===id)!;
 export const salary=(j:Job)=>'Rp '+j.min+'–'+j.max+' million / month';
 export const initials=(name:string)=>name.split(' ').map(x=>x[0]).slice(0,2).join('');
 export const categories=['Design','Sales','Marketing','Finance','Technology','Engineering','Business','Human Resource'];
-export type Application={id:string;jobId:string;candidateId:string;status:'Submitted'|'Reviewing'|'Interview'|'Offer'|'Hired'|'Rejected';createdAt:string};
+export type Application={id:string;jobId:string;candidateId:string;status:'Submitted'|'Reviewing'|'Interview'|'Offer'|'Hired'|'Rejected';createdAt:string;interview?:{date:string;time:string;format:string;interviewer:string;meetingUrl?:string};offer?:{salary:string;startDate:string;decision?:'accepted'|'declined'}};
 export type DemoState={saved:string[];applications:Application[]};
-export const initialState:DemoState={saved:['content-creator','it-support','hr-supervisor','data-analyst'],applications:[
+export const initialState:DemoState={saved:['data-analyst','sales-executive','marketing-officer','front-office-staff'],applications:[
 {id:'seed-1',jobId:'ui-ux-designer',candidateId:'demo-candidate',status:'Reviewing',createdAt:'2026-12-14T08:00:00+07:00'},
-{id:'seed-2',jobId:'graphic-designer',candidateId:'demo-candidate',status:'Interview',createdAt:'2026-12-12T08:00:00+07:00'},
+{id:'seed-2',jobId:'graphic-designer',candidateId:'demo-candidate',status:'Interview',createdAt:'2026-12-12T08:00:00+07:00',interview:{date:'2026-12-16',time:'10:00 – 10:45 WIB',format:'Online · Google Meet',interviewer:'Recruitment team'}},
 {id:'seed-3',jobId:'digital-marketing',candidateId:'demo-candidate',status:'Submitted',createdAt:'2026-12-10T08:00:00+07:00'},
-{id:'seed-4',jobId:'product-designer',candidateId:'demo-candidate',status:'Reviewing',createdAt:'2026-12-08T08:00:00+07:00'},
-{id:'seed-5',jobId:'marketing-officer',candidateId:'demo-candidate',status:'Reviewing',createdAt:'2026-12-06T08:00:00+07:00'},
-{id:'seed-6',jobId:'social-media-assistant',candidateId:'demo-candidate',status:'Submitted',createdAt:'2026-12-05T08:00:00+07:00'}
+{id:'seed-4',jobId:'it-support',candidateId:'demo-candidate',status:'Reviewing',createdAt:'2026-12-08T08:00:00+07:00'},
+{id:'seed-5',jobId:'hr-supervisor',candidateId:'demo-candidate',status:'Reviewing',createdAt:'2026-12-06T08:00:00+07:00'},
+{id:'seed-6',jobId:'content-creator',candidateId:'demo-candidate',status:'Rejected',createdAt:'2026-12-03T08:00:00+07:00'}
 ]};
