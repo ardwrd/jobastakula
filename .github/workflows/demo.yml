@@ -20,7 +20,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /jobastakula
+          NEXT_PUBLIC_BASE_PATH: ''
+      - run: cp CNAME out/CNAME
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
