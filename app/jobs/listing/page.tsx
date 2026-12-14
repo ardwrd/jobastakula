@@ -1,0 +1,1 @@
+import {DynamicJobDetail} from '../../../components/public';export default function Page(){return <DynamicJobDetail/>}

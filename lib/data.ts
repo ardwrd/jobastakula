@@ -44,8 +44,10 @@ export const companyOf=(id:string)=>companies.find(c=>c.id===id)!;
 export const salary=(j:Job)=>'Rp '+j.min+'–'+j.max+' million / month';
 export const initials=(name:string)=>name.split(' ').map(x=>x[0]).slice(0,2).join('');
 export const categories=['Design','Sales','Marketing','Finance','Technology','Engineering','Business','Human Resource'];
-export type Application={id:string;jobId:string;candidateId:string;status:'Submitted'|'Reviewing'|'Interview'|'Offer'|'Hired'|'Rejected';createdAt:string;interview?:{date:string;time:string;format:string;interviewer:string;meetingUrl?:string};offer?:{salary:string;startDate:string;decision?:'accepted'|'declined'}};
-export type DemoState={saved:string[];applications:Application[]};
+export type Application={id:string;jobId:string;candidateId:string;status:'Submitted'|'Reviewing'|'Shortlisted'|'Interview'|'Offer'|'Hired'|'Rejected';createdAt:string;candidateName?:string;candidateTitle?:string;interview?:{date:string;time:string;format:string;interviewer:string;meetingUrl?:string};offer?:{salary:string;startDate:string;decision?:'accepted'|'declined'}};
+export type ListingStatus='Published'|'Draft'|'Closed';
+export type Listing={job:Job;status:ListingStatus;posted:string;deadline:string;arrangement:string;openings:number};
+export type DemoState={saved:string[];applications:Application[];listings?:Listing[];atsSeeded?:boolean};
 export const initialState:DemoState={saved:['data-analyst','sales-executive','marketing-officer','front-office-staff'],applications:[
 {id:'seed-1',jobId:'ui-ux-designer',candidateId:'demo-candidate',status:'Reviewing',createdAt:'2026-12-14T08:00:00+07:00'},
 {id:'seed-2',jobId:'graphic-designer',candidateId:'demo-candidate',status:'Interview',createdAt:'2026-12-12T08:00:00+07:00',interview:{date:'2026-12-16',time:'10:00 – 10:45 WIB',format:'Online · Google Meet',interviewer:'Recruitment team'}},
@@ -54,3 +56,16 @@ export const initialState:DemoState={saved:['data-analyst','sales-executive','ma
 {id:'seed-5',jobId:'hr-supervisor',candidateId:'demo-candidate',status:'Reviewing',createdAt:'2026-12-06T08:00:00+07:00'},
 {id:'seed-6',jobId:'content-creator',candidateId:'demo-candidate',status:'Rejected',createdAt:'2026-12-03T08:00:00+07:00'}
 ]};
+
+export const seedListings:Listing[]=[
+...['ui-ux-designer','it-support','content-creator'].map((id,i)=>({job:jobs.find(j=>j.id===id)!,status:'Published' as const,posted:'2026-12-'+[12,10,8][i],deadline:'2026-12-31',arrangement:'Hybrid',openings:1})),
+{job:{id:'demo-social-media-specialist',title:'Social Media Specialist',companyId:'loka-creative',category:'Marketing',type:'Full-Time',min:4,max:6,level:'Entry level',age:0,description:'Plan and create content for social channels.',tags:['Social Media']},status:'Draft',posted:'',deadline:'2026-12-31',arrangement:'Hybrid',openings:1},
+{job:{id:'demo-account-executive',title:'Account Executive',companyId:'loka-creative',category:'Sales',type:'Full-Time',min:5,max:8,level:'Mid level',age:24,description:'Manage relationships with local clients.',tags:['Sales']},status:'Closed',posted:'2026-11-20',deadline:'2026-12-10',arrangement:'On-site',openings:1}];
+const uiNames:[string,string,Application['status']][]=[['Fajar Pratama','Product Designer','Submitted'],['Siti Aulia','UI Designer','Submitted'],['Dewi Maharani','Visual Designer','Submitted'],['Bagas Saputra','UX Designer','Submitted'],['Dimas Nugraha','UX Designer','Reviewing'],['Rani Wulandari','UI Designer','Reviewing'],['Aditya Putra','Product Designer','Reviewing'],['Intan Sari','UI Designer','Reviewing'],['Salsa Amelia','Product Designer','Shortlisted'],['Bima Santoso','UX Designer','Shortlisted'],['Farhan Akbar','UI Designer','Offer']];
+const itNames:[string,string,Application['status']][]=[['Rizky Pratama','IT Support','Interview'],['Arif Hidayat','IT Technician','Submitted'],['Maya Sari','IT Support','Submitted'],['Yoga Saputra','IT Support','Submitted'],['Nina Lestari','Technical Support','Reviewing'],['Budi Santoso','IT Support','Shortlisted']];
+const contentNames:[string,string,Application['status']][]=[['Nabila Rahma','Content Creator','Interview'],['Rizka Amelia','Social Media','Reviewing'],['Adit Wibowo','Content Writer','Submitted'],['Sinta Dewi','Content Creator','Submitted'],['Reno Putra','Content Creator','Submitted']];
+export const atsSeeds:Application[]=[...uiNames.map(x=>({j:'ui-ux-designer',x})),...itNames.map(x=>({j:'it-support',x})),...contentNames.map(x=>({j:'content-creator',x}))].map(({j,x:[name,title,status]},i)=>({id:'ats-seed-'+i,jobId:j,candidateId:'ats-person-'+i,candidateName:name,candidateTitle:title,status,createdAt:'2026-12-'+(i%3===0?'14':i%3===1?'13':'12')+'T08:00:00+07:00',...(status==='Interview'?{interview:{date:j==='it-support'?'2026-12-15':'2026-12-17',time:j==='it-support'?'10:00 WIB':'13:30 WIB',format:'Online',interviewer:'Loka Creative recruitment team'}}:{}),...(status==='Offer'?{offer:{salary:'Rp 7,000,000 / month',startDate:'2027-01-04'}}:{})}));
+export function listingsOf(s:DemoState){return s.listings??seedListings}
+export function allJobs(s:DemoState){const listings=listingsOf(s);return [...jobs.filter(j=>!listings.some(l=>l.job.id===j.id)),...listings.map(l=>l.job)]}
+export function publicJobs(s:DemoState){const listings=listingsOf(s);return allJobs(s).filter(j=>!listings.some(l=>l.job.id===j.id&&l.status!=='Published'))}
+export function jobHref(j:Job|string){const id=typeof j==='string'?j:j.id;return jobs.some(x=>x.id===id)?'/jobs/'+id:'/jobs/listing/?id='+encodeURIComponent(id)}
