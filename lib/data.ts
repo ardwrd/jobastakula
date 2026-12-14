@@ -45,9 +45,10 @@ export const salary=(j:Job)=>'Rp '+j.min+'–'+j.max+' million / month';
 export const initials=(name:string)=>name.split(' ').map(x=>x[0]).slice(0,2).join('');
 export const categories=['Design','Sales','Marketing','Finance','Technology','Engineering','Business','Human Resource'];
 export type Application={id:string;jobId:string;candidateId:string;status:'Submitted'|'Reviewing'|'Shortlisted'|'Interview'|'Offer'|'Hired'|'Rejected';createdAt:string;candidateName?:string;candidateTitle?:string;notes?:{text:string;createdAt:string}[];history?:{status:Application['status'];at:string}[];interview?:{date:string;time:string;format:string;interviewer:string;meetingUrl?:string;completed?:boolean};offer?:{salary:string;startDate:string;decision?:'accepted'|'declined'}};
-export type ListingStatus='Published'|'Draft'|'Closed';
-export type Listing={job:Job;status:ListingStatus;posted:string;deadline:string;arrangement:string;openings:number};
-export type DemoState={saved:string[];applications:Application[];listings?:Listing[];atsSeeded?:boolean};
+export type ListingStatus='Published'|'Draft'|'Closed'|'Pending'|'Rejected';
+export type VerificationStatus='Pending'|'Verified'|'Rejected';
+export type Listing={job:Job;status:ListingStatus;posted:string;deadline:string;arrangement:string;openings:number;reviewNote?:string};
+export type DemoState={saved:string[];applications:Application[];listings?:Listing[];atsSeeded?:boolean;moderationSeeded?:boolean;verification?:Record<string,VerificationStatus>};
 export const initialState:DemoState={saved:['data-analyst','sales-executive','marketing-officer','front-office-staff'],applications:[
 {id:'seed-1',jobId:'ui-ux-designer',candidateId:'demo-candidate',status:'Reviewing',createdAt:'2026-12-14T08:00:00+07:00'},
 {id:'seed-2',jobId:'graphic-designer',candidateId:'demo-candidate',status:'Interview',createdAt:'2026-12-12T08:00:00+07:00',interview:{date:'2026-12-16',time:'10:00 – 10:45 WIB',format:'Online · Google Meet',interviewer:'Recruitment team'}},
@@ -67,5 +68,13 @@ const contentNames:[string,string,Application['status']][]=[['Nabila Rahma','Con
 export const atsSeeds:Application[]=[...uiNames.map(x=>({j:'ui-ux-designer',x})),...itNames.map(x=>({j:'it-support',x})),...contentNames.map(x=>({j:'content-creator',x}))].map(({j,x:[name,title,status]},i)=>({id:'ats-seed-'+i,jobId:j,candidateId:'ats-person-'+i,candidateName:name,candidateTitle:title,status,createdAt:'2026-12-'+(i%3===0?'14':i%3===1?'13':'12')+'T08:00:00+07:00',...(status==='Interview'?{interview:{date:j==='it-support'?'2026-12-15':'2026-12-17',time:j==='it-support'?'10:00 WIB':'13:30 WIB',format:'Online',interviewer:'Loka Creative recruitment team'}}:{}),...(status==='Offer'?{offer:{salary:'Rp 7,000,000 / month',startDate:'2027-01-04'}}:{})}));
 export function listingsOf(s:DemoState){return s.listings??seedListings}
 export function allJobs(s:DemoState){const listings=listingsOf(s);return [...jobs.filter(j=>!listings.some(l=>l.job.id===j.id)),...listings.map(l=>l.job)]}
-export function publicJobs(s:DemoState){const listings=listingsOf(s);return allJobs(s).filter(j=>!listings.some(l=>l.job.id===j.id&&l.status!=='Published'))}
+export function publicJobs(s:DemoState){const listings=listingsOf(s);return allJobs(s).filter(j=>verificationOf(s,j.companyId)!=='Rejected'&&!listings.some(l=>l.job.id===j.id&&l.status!=='Published'))}
 export function jobHref(j:Job|string){const id=typeof j==='string'?j:j.id;return jobs.some(x=>x.id===id)?'/jobs/'+id:'/jobs/listing/?id='+encodeURIComponent(id)}
+
+export const pendingListings:Listing[]=[
+['moderation-junior-designer','Junior UI/UX Designer','loka-creative','Design',5,7,'Design user interfaces and collaborate with the creative team.'],
+['moderation-retail-supervisor','Retail Supervisor','teras-retail','Sales',4,6,'Coordinate store operations and support the retail team.'],
+['moderation-frontend-developer','Frontend Developer','nusa-digital','Technology',6,9,'Build accessible and responsive web applications.']
+].map(([id,title,companyId,category,min,max,description])=>({job:{id:String(id),title:String(title),companyId:String(companyId),category:String(category),type:'Full-Time',min:Number(min),max:Number(max),level:'Entry level',age:0,description:String(description),tags:[String(category)]},status:'Pending',posted:'',deadline:'2026-12-31',arrangement:'Hybrid',openings:1}));
+export function verificationOf(s:DemoState,id:string):VerificationStatus{return s.verification?.[id]??(['saka-logistik','karya-tekstil'].includes(id)?'Pending':'Verified')}
+export function moderationCounts(s:DemoState){return {companies:companies.filter(c=>verificationOf(s,c.id)==='Pending').length,verified:companies.filter(c=>verificationOf(s,c.id)==='Verified').length,jobs:listingsOf(s).filter(l=>l.status==='Pending').length}}
