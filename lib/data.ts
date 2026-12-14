@@ -9,7 +9,7 @@ export const companies:Company[]=[
 {id:'saka-logistik',name:'Saka Logistik',city:'Surabaya',region:'East Java',industry:'Logistics',tag:'Logistics',size:'201–500 employees',description:'Reliable distribution and logistics services across Java.'},
 {id:'aksa-data',name:'Aksa Data',city:'Jakarta',region:'Jakarta',industry:'Technology',tag:'Technology',size:'51–200 employees',description:'Data-driven solutions for modern Indonesian enterprises.'}
 ];
-export type Job={id:string;title:string;companyId:string;category:string;type:string;min:number;max:number;level:string;age:number;description:string;tags:string[]};
+export type Job={id:string;title:string;location?:string;companyId:string;category:string;type:string;min:number;max:number;level:string;age:number;description:string;tags:string[]};
 const raw:[string,string,string,string,number,number,string,string?][]=[
 ['UI/UX Designer','loka-creative','Design','Full-Time',5,8,'Mid level','Design intuitive interfaces for digital products.'],
 ['Graphic Designer','rupa-studio','Design','Full-Time',5,7,'Entry level','Create visual assets for brands and digital media.'],
